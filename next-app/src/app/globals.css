@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+  --font-heading: var(--font-heading);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-gold: #C9A84C;
+  --color-gold-light: #FFD700;
+  --color-gold-dark: #8B6914;
+  --color-silver: #A0A0A0;
+  --color-silver-light: #E0E0E0;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #080808;
+  --foreground: #E8E8E8;
+  --card: rgba(255,255,255,0.03);
+  --card-foreground: #E8E8E8;
+  --popover: #0D0D0D;
+  --popover-foreground: #E8E8E8;
+  --primary: #C9A84C;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #E0E0E0;
+  --muted: #1a1a1a;
+  --muted-foreground: #7a7a7a;
+  --accent: rgba(201,168,76,0.08);
+  --accent-foreground: #FFD700;
+  --destructive: #ef4444;
+  --border: rgba(201,168,76,0.14);
+  --input: rgba(201,168,76,0.14);
+  --ring: rgba(201,168,76,0.4);
+  --chart-1: #FFD700;
+  --chart-2: #C9A84C;
+  --chart-3: #A0A0A0;
+  --chart-4: #8B6914;
+  --chart-5: #E0E0E0;
+  --radius: 0.75rem;
+  --sidebar: #050505;
+  --sidebar-foreground: #E8E8E8;
+  --sidebar-primary: #C9A84C;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #1a1a1a;
+  --sidebar-accent-foreground: #E8E8E8;
+  --sidebar-border: rgba(201,168,76,0.14);
+  --sidebar-ring: rgba(201,168,76,0.4);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  ::selection {
+    background: rgba(201,168,76,0.3);
+    color: #fff;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080808;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #8B6914;
+    border-radius: 3px;
+  }
+}
+
+/* ── ORB ANIMATIONS ── */
+@keyframes orbFloat {
+  0%   { transform: translate(0,0) scale(1); opacity: 1; }
+  33%  { transform: translate(30px,-40px) scale(1.06); opacity: .9; }
+  66%  { transform: translate(-20px,30px) scale(.96); opacity: .8; }
+  100% { transform: translate(0,0) scale(1); opacity: 1; }
+}
+@keyframes spinCW  { to { transform: rotate(360deg); } }
+@keyframes spinCCW { to { transform: rotate(-360deg); } }
+@keyframes scrollPulse {
+  0%,100% { opacity: .4; }
+  50%     { opacity: 1; }
+}
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-orb { animation: orbFloat 20s ease-in-out infinite; }
+.animate-orb-slow { animation: orbFloat 26s ease-in-out infinite; }
+.animate-orb-mid { animation: orbFloat 22s ease-in-out infinite; }
+.animate-spin-cw { animation: spinCW 28s linear infinite; }
+.animate-spin-ccw { animation: spinCCW 18s linear infinite; }
+.animate-spin-cw-slow { animation: spinCW 12s linear infinite; }
+.animate-scroll-pulse { animation: scrollPulse 2s ease-in-out infinite; }
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.35) 50%, transparent 60%);
+  transform: translateX(-100%);
+  transition: transform 0.55s ease;
+}
+.btn-shimmer:hover::after {
+  transform: translateX(100%);
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(to right, #FFD700, #C9A84C, #8B6914) !important;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #FFD700 0%, #C9A84C 50%, #8B6914 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Cal.com embed — "Cal.com" branding yazısını gizle */
+/* iframe'in alt kısmını clip-path ile kes */
+cal-modal-box iframe.cal-embed {
+  clip-path: inset(0 0 28px 0) !important;
+}
+
+/* Modal box overflow hidden yap ki kesilen alan görünmesin */
+cal-modal-box {
+  overflow: hidden !important;
+  display: block !important;
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+}
